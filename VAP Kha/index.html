@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DU Kha Unit 2026-2027 MCQ Exam</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali + English typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bn: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            void: '#070709',
+            surface: '#0f0f13',
+            card: '#14141a',
+            borderDark: '#23232e',
+            crimson: {
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#450a0a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070709;
+      color: #f4f4f5;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+    }
+    /* Custom minimalist scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f13;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2b36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #991b1b;
+    }
+    .option-btn {
+      transition: all 0.15s ease-in-out;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #dc2626;
+      background-color: rgba(220, 38, 38, 0.08);
+    }
+    .glass-header {
+      background: rgba(15, 15, 19, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-crimson-700 selection:text-white">
+
+  <!-- Sticky Top Header -->
+  <header id="exam-header" class="hidden sticky top-0 z-40 glass-header border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title & Mode Badge -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-crimson-600 to-crimson-900 flex items-center justify-center shadow-lg shadow-crimson-900/40 border border-crimson-500/30">
+            <span class="font-bold text-white text-sm tracking-tight">DU</span>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-semibold text-white leading-tight">DU Kha Unit 2026-2027 MCQ Exam</h1>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-400">
+              <span>Set-1</span>
+              <span>•</span>
+              <span id="mode-badge" class="text-crimson-400 font-medium">Exam Mode</span>
+              <span class="hidden sm:inline">•</span>
+              <span id="header-examinee-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-card border border-borderDark text-zinc-200 font-medium">
+                <!-- Examinee name injected here -->
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer & Progress Stats -->
+        <div class="flex items-center gap-3 sm:gap-5">
+          <!-- Answered Counter -->
+          <div class="hidden sm:flex items-center gap-2 text-xs bg-card border border-borderDark px-3 py-1.5 rounded-lg">
+            <span class="text-zinc-400">Answered:</span>
+            <span id="answered-count" class="font-semibold text-white">0 / 60</span>
+          </div>
+
+          <!-- Live Countdown Timer -->
+          <div id="timer-box" class="flex items-center gap-2 bg-card border border-borderDark px-3 py-1.5 rounded-lg">
+            <svg class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="timer-display" class="font-mono text-sm font-semibold text-white tracking-wider">45:00</span>
+            <button id="toggle-timer-btn" title="Pause / Resume Timer" class="ml-1 text-zinc-400 hover:text-white transition">
+              <svg id="timer-icon-pause" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+              </svg>
+              <svg id="timer-icon-play" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Submit Button -->
+          <button onclick="confirmSubmitModal()" class="bg-crimson-600 hover:bg-crimson-500 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 sm:py-2 rounded-lg transition shadow-md shadow-crimson-900/40 active:scale-95">
+            Submit Exam
+        <p class="text-zinc-400 text-sm sm:text-base mb-6">
+          কলা, আইন ও সামাজিক বিজ্ঞান ইউনিট (Arts, Law & Social Sciences) — Interactive 60-Mark MCQ Exam Portal.
+        </p>
+
+        <!-- Examinee Registration Card -->
+        <div class="bg-card border border-borderDark rounded-xl p-4 sm:p-5 mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-xs font-semibold uppercase tracking-wider text-crimson-400">Examinee Registration</label>
+            <button type="button" onclick="openLeaderboardModal()" class="text-xs font-medium text-zinc-300 hover:text-crimson-400 flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              View Leaderboard
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="examinee-name" class="block text-xs text-zinc-400 mb-1">Full Name <span class="text-crimson-500">*</span></label>
+              <input id="examinee-name" type="text" placeholder="e.g., Farhan Rahman" maxlength="50"
+                class="w-full bg-surface border border-borderDark focus:border-crimson-500 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none transition">
+            </div>
+            <div>
+              <label for="examinee-roll" class="block text-xs text-zinc-400 mb-1">Roll / Batch / College ID <span class="text-zinc-600">(Optional)</span></label>
+              <input id="examinee-roll" type="text" placeholder="e.g., DU-1024 / HSC-26" maxlength="30"
+                class="w-full bg-surface border border-borderDark focus:border-crimson-500 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none transition">
+            </div>
+          </div>
+          <p id="reg-error" class="hidden mt-2 text-xs text-crimson-400 font-medium">Please enter your full name to begin.</p>
+        </div>
+
+        <!-- Key Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+          <div class="bg-card border border-borderDark rounded-xl p-3.5 text-center">
+            <div class="text-xl font-bold text-white">60</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Total MCQs</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-xl p-3.5 text-center">
+            <div class="text-xl font-bold text-white">45m</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Default Timer</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-xl p-3.5 text-center">
+            <div class="text-xl font-bold text-emerald-400">+1.00</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Correct</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-xl p-3.5 text-center">
+            <div class="text-xl font-bold text-crimson-400">-0.25</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Negative</div>
+          </div>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mb-6">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Select Mode</label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <button id="select-exam-mode" onclick="selectStartMode('exam')" class="mode-card text-left p-4 rounded-xl border-2 border-crimson-600 bg-crimson-900/15 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-semibold text-white">Exam Mode</span>
+                <span class="w-4 h-4 rounded-full border-4 border-crimson-500 bg-white"></span>
+              </div>
+              <p class="text-xs text-zinc-400">Real-time countdown timer. Answers stay hidden until you submit the exam.</p>
+            </button>
+
+            <button id="select-practice-mode" onclick="selectStartMode('practice')" class="mode-card text-left p-4 rounded-xl border-2 border-borderDark bg-card hover:border-zinc-700 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-semibold text-white">Practice Mode</span>
+                <span class="w-4 h-4 rounded-full border-2 border-zinc-600"></span>
+              </div>
+              <p class="text-xs text-zinc-400">Instant feedback right after selecting an option. Great for active revision.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sections Overview & Timer Option -->
+        <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400 bg-card border border-borderDark rounded-xl px-4 py-3 mb-8">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span><strong class="text-zinc-200">বাংলা:</strong> 15</span>
+            <span><strong class="text-zinc-200">General English:</strong> 15</span>
+            <span><strong class="text-zinc-200">সাধারণ জ্ঞান:</strong> 30</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="timer-select" class="text-zinc-400">Timer:</label>
+            <select id="timer-select" class="bg-surface border border-borderDark text-white rounded-md px-2 py-1 text-xs focus:outline-none focus:border-crimson-500">
+              <option value="45" selected>45 Minutes</option>
+              <option value="60">60 Minutes</option>
+              <option value="30">30 Minutes</option>
+              <option value="0">Untimed</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="startExam()" class="w-full bg-crimson-600 hover:bg-crimson-500 text-white font-semibold py-3.5 px-6 rounded-xl transition shadow-lg shadow-crimson-900/40 active:scale-[0.99] text-base">
+          Start Assessment
+        </button>
+
+        <div class="mt-4 flex items-center justify-between text-xs text-zinc-500">
+          <span id="cloud-status-badge" class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-zinc-600"></span>
+            Leaderboard ready
+          </span>
+          <button type="button" onclick="openLeaderboardModal()" class="text-zinc-400 hover:text-white underline underline-offset-4 transition">
+            Top Examinees →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 2. EXAM INTERFACE ==================== -->
+  <main id="exam-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Section Tabs & View Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div id="section-tabs" class="flex flex-wrap items-center gap-2">
+        <button data-section="all" onclick="filterSection('all')" class="section-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-crimson-600 text-white transition">
+          All (60)
+        </button>
+        <button data-section="bangla" onclick="filterSection('bangla')" class="section-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-card border border-borderDark text-zinc-300 hover:border-zinc-600 transition">
+          বাংলা (15)
+        </button>
+        <button data-section="english" onclick="filterSection('english')" class="section-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-card border border-borderDark text-zinc-300 hover:border-zinc-600 transition">
+          General English (15)
+        </button>
+        <button data-section="gk" onclick="filterSection('gk')" class="section-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-card border border-borderDark text-zinc-300 hover:border-zinc-600 transition">
+          সাধারণ জ্ঞান (30)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="view-toggle-btn" onclick="toggleViewMode()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-card border border-borderDark text-zinc-300 hover:text-white hover:border-crimson-600 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span id="view-toggle-label">View All</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Question Display Area -->
+      <div class="lg:col-span-8">
+        <!-- Single Question Card -->
+        <div id="single-question-container" class="bg-surface border border-borderDark rounded-2xl p-5 sm:p-8 shadow-xl">
+          <!-- Meta -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-borderDark">
+            <div class="flex items-center gap-2.5">
+              <span id="q-number-badge" class="px-2.5 py-1 rounded-md bg-crimson-900/50 border border-crimson-700/40 text-crimson-400 text-xs font-bold">
+                Q 1 / 60
+              </span>
+              <span id="q-section-badge" class="text-xs font-medium text-zinc-400 bg-card border border-borderDark px-2.5 py-1 rounded-md">
+                বাংলা
+              </span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button id="flag-btn" onclick="toggleFlagCurrent()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-card border border-borderDark text-zinc-400 hover:text-amber-400 hover:border-amber-600/60 text-xs font-medium transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+                </svg>
+                <span id="flag-btn-label">Flag</span>
+              </button>
+              <span class="text-xs text-zinc-500">+1.00 / -0.25</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- View All Scrollable Container -->
+        <div id="all-questions-container" class="hidden space-y-5">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Navigator Palette -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="bg-surface border border-borderDark rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-white">Question Navigator</h3>
+            <span id="nav-answered-pill" class="text-xs text-crimson-400 font-medium">0 / 60</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-zinc-400 mb-4 pb-3 border-b border-borderDark">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-crimson-600"></span> Answered
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-600/90"></span> Flagged / Skipped
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-card border border-borderDark"></span> Unvisited
+            </div>
+          </div>
+
+          <!-- Grid of 1-60 buttons -->
+          <div id="navigator-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Mobile/Sidebar quick submit -->
+          <button onclick="confirmSubmitModal()" class="mt-5 w-full py-2.5 rounded-xl bg-crimson-900/40 hover:bg-crimson-600 border border-crimson-700/50 text-crimson-200 hover:text-white text-sm font-semibold transition">
+            Finish & Submit Exam
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== 3. RESULTS SCREEN ==================== -->
+  <main id="results-screen" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-surface border border-borderDark rounded-2xl p-6 sm:p-10 shadow-2xl mb-8 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-72 h-72 bg-crimson-700/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-borderDark">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-crimson-900/50 border border-crimson-700/40 text-crimson-400 text-xs font-semibold mb-3">
+            Exam Completed • DU Kha Unit 2026-2027
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Your Final Score</h2>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-zinc-300">
+            <span id="res-examinee-name" class="font-semibold text-white">Examinee</span>
+            <span id="res-examinee-roll" class="px-2 py-0.5 rounded bg-card border border-borderDark text-xs text-crimson-400 font-medium hidden"></span>
+            <span class="text-zinc-500">•</span>
+            <span id="res-time-taken" class="text-xs text-zinc-400">Time: 00:00</span>
+          </div>
+          <p class="text-sm text-zinc-400 mt-1">Calculated with +1.00 per correct and -0.25 negative marking.</p>
+        </div>
+
+        <div class="bg-card border border-crimson-700/50 rounded-2xl px-8 py-5 text-center shadow-lg shadow-crimson-950/50">
+          <div id="res-total-score" class="text-4xl sm:text-5xl font-bold text-white tracking-tight">0.00</div>
+          <div class="text-sm text-zinc-400 mt-1">out of <span class="text-white font-semibold">60.00</span></div>
+        </div>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-8">
+        <div class="bg-card border border-borderDark rounded-xl p-4 text-center">
+          <div id="res-correct" class="text-2xl font-bold text-emerald-400">0</div>
+          <div class="text-xs text-zinc-400 mt-1">Correct</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-xl p-4 text-center">
+          <div id="res-wrong" class="text-2xl font-bold text-crimson-400">0</div>
+          <div class="text-xs text-zinc-400 mt-1">Wrong</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-xl p-4 text-center">
+          <div id="res-skipped" class="text-2xl font-bold text-zinc-300">0</div>
+          <div class="text-xs text-zinc-400 mt-1">Skipped</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-xl p-4 text-center">
+          <div id="res-accuracy" class="text-2xl font-bold text-white">0%</div>
+          <div class="text-xs text-zinc-400 mt-1">Accuracy</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-xl p-4 text-center col-span-2 sm:col-span-1">
+          <div id="res-negative" class="text-2xl font-bold text-amber-400">-0.00</div>
+          <div class="text-xs text-zinc-400 mt-1">Deducted</div>
+        </div>
+      </div>
+
+      <!-- Section-wise Breakdown -->
+      <div class="mt-8">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-4">Section-wise Breakdown</h3>
+        <div id="section-breakdown" class="grid sm:grid-cols-3 gap-4">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <button onclick="retakeExam()" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold transition shadow-lg shadow-crimson-900/30">
+          Retake Exam
+        </button>
+        <button onclick="openLeaderboardModal()" class="px-6 py-3 rounded-xl bg-card border border-crimson-700/50 hover:border-crimson-500 text-crimson-300 hover:text-white font-semibold transition">
+          🏆 View Leaderboard
+        </button>
+        <button onclick="scrollToReview()" class="px-6 py-3 rounded-xl bg-card border border-borderDark hover:border-zinc-500 text-zinc-200 font-medium transition">
+          Review All Answers ↓
+        </button>
+      </div>
+    </div>
+
+    <!-- Detailed Answer Review -->
+    <section id="review-section" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-xl font-bold text-white">Detailed Answer Review</h3>
+        <div class="flex items-center gap-2 text-xs">
+          <button onclick="filterReview('all')" class="review-filter-btn px-3 py-1.5 rounded-lg bg-crimson-600 text-white font-medium">All</button>
+          <button onclick="filterReview('correct')" class="review-filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-zinc-300">Correct</button>
+          <button onclick="filterReview('wrong')" class="review-filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-zinc-300">Wrong</button>
+          <button onclick="filterReview('skipped')" class="review-filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-zinc-300">Skipped</button>
+        </div>
+      </div>
+      <div id="review-list" class="space-y-4">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Confirmation Modal (No native confirm/alert) -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderDark rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-white mb-2">Submit Exam?</h3>
+      <p id="modal-summary-text" class="text-sm text-zinc-400 mb-6">
+        You have answered 0 out of 60 questions.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-lg bg-card border border-borderDark text-zinc-300 hover:text-white text-sm font-medium transition">
+          Cancel
+        </button>
+        <button onclick="submitExam()" class="px-5 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white text-sm font-semibold transition">
+          Yes, Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderDark rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderDark bg-card">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span>🏆</span> Live Leaderboard
+          </h3>
+          <p id="lb-subtitle" class="text-xs text-zinc-400">Sorted by Final Score (tie-breaker: less time taken)</p>
+        </div>
+        <button onclick="closeLeaderboardModal()" class="w-8 h-8 rounded-lg bg-surface border border-borderDark text-zinc-400 hover:text-white flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="overflow-auto flex-1 p-4 sm:p-6">
+        <div id="lb-empty" class="hidden text-center py-12 text-zinc-500 text-sm">
+          No Exam Mode submissions recorded yet. Complete an exam to claim #1!
+        </div>
+        <table id="lb-table" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="text-zinc-400 border-b border-borderDark">
+              <th class="py-2.5 px-2 font-semibold">#</th>
+              <th class="py-2.5 px-2 font-semibold">Examinee</th>
+              <th class="py-2.5 px-2 font-semibold text-right">Score</th>
+              <th class="py-2.5 px-2 font-semibold text-center hidden sm:table-cell">C / W / S</th>
+              <th class="py-2.5 px-2 font-semibold text-right hidden md:table-cell">Acc.</th>
+              <th class="py-2.5 px-2 font-semibold text-right">Time</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody" class="divide-y divide-borderDark/60">
+            <!-- Injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 border-t border-borderDark bg-card">
+        <span id="lb-source-label" class="text-xs text-zinc-500">Session Storage</span>
+        <div class="flex items-center gap-2">
+          <button id="lb-clear-btn" onclick="clearLocalLeaderboard()" class="px-3.5 py-1.5 rounded-lg bg-surface border border-borderDark text-zinc-400 hover:text-crimson-400 hover:border-crimson-700/60 text-xs font-medium transition">
+            Clear Session Entries
+          </button>
+          <button onclick="closeLeaderboardModal()" class="px-4 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-semibold transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Firestore Integration (Optional: auto-falls back to in-memory if unconfigured) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__firebaseReady = false;
+    window.__db = null;
+    window.__auth = null;
+    window.__appId = typeof __app_id !== 'undefined' ? __app_id : 'du-kha-2026-27';
+
+    async function initCloud() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        if (!firebaseConfig || !firebaseConfig.apiKey) return;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        window.__db = db;
+        window.__auth = auth;
+        window.__firebaseReady = true;
+        window.__addDoc = addDoc;
+        window.__collection = collection;
+        window.__onSnapshot = onSnapshot;
+
+        const badge = document.getElementById('cloud-status-badge');
+        if (badge) {
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Cloud Leaderboard active';
+        }
+        const src = document.getElementById('lb-source-label');
+        if (src) src.textContent = 'Synced via Live Leaderboard';
+
+        const colRef = collection(db, 'artifacts', window.__appId, 'public', 'data', 'leaderboard');
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const entries = [];
+            snapshot.forEach(docSnap => entries.push({ id: docSnap.id, ...docSnap.data() }));
+            if (typeof window.__setCloudLeaderboard === 'function') {
+              window.__setCloudLeaderboard(entries);
+            }
+          },
+          (err) => {
+            console.error('Leaderboard sync error:', err);
+          }
+        );
+      } catch (e) {
+        console.warn('Cloud leaderboard unavailable, using session storage.', e);
+      }
+    }
+
+    initCloud();
+  </script>
+
+  <script>
+    // ==================== COMPLETE 60-QUESTION VERIFIED DATASET ====================
+    const QUESTIONS = [
+      // === BANGLA (15 Questions) ===
+      { id: 1, section: 'bangla', sectionLabel: 'বাংলা', q: "'ধুচুনি' কী?", options: { A: 'মাটির প্রদীপ', B: 'পাটের দড়ি', C: 'কাঁসার থালা', D: 'বাঁশের ঝুড়ি' }, ans: 'D', exp: 'ধুচুনি হলো চাল বা শস্য ধোয়ার জন্য ব্যবহৃত বাঁশের তৈরি ছোট ঝুড়ি।' },
+      { id: 2, section: 'bangla', sectionLabel: 'বাংলা', q: 'আভিধানিকভাবে সাজানো শব্দগুচ্ছ-', options: { A: 'কৃত্রিম, কৃত্য, ক্ষিপ্র', B: 'নির্যাস, নিরুপায়, নিশান', C: 'হৃৎকম্প, হেষা, হৈম', D: 'জীবিকা, জ্ঞানগর্ভ, জ্যোতিষ্ক' }, ans: 'C', exp: 'বাংলা অভিধানের বর্ণানুক্রম অনুযায়ী হৃৎকম্প, হেষা, হৈম সঠিকভাবে সাজানো।' },
+      { id: 3, section: 'bangla', sectionLabel: 'বাংলা', q: "'বৃক্ষের ...... হওয়া থেকে ....... হওয়া পর্যন্ত সেখানে কেবলই বৃদ্ধির ইতিহাস।' শূন্যস্থানে কী বসবে?", options: { A: 'ফুল, ফল', B: 'অঙ্কুরিত, ফলবান', C: 'জন্ম, বিনাশ', D: 'ঊর্ধ্বগামী, বিস্তৃত' }, ans: 'B', exp: '‘জীবন ও বৃক্ষ’ প্রবন্ধে বৃক্ষের অঙ্কুরিত হওয়া থেকে ফলবান হওয়া পর্যন্ত বৃদ্ধির কথা বলা হয়েছে।' },
+      { id: 4, section: 'bangla', sectionLabel: 'বাংলা', q: 'অধিকরণে অনুসর্গের ব্যবহার হয়েছে কোন বাক্যে?', options: { A: 'বাবা বাড়ি নেই', B: 'বাড়ির বাইরে যাও', C: 'বাড়ি থেকে পাহাড়টা দেখা যায়', D: 'বাড়ি ছেড়ে পালিয়েছে' }, ans: 'A', exp: 'এখানে ‘বাড়ি’ স্থানবাচক অধিকরণ কারক হিসেবে ব্যবহৃত হয়েছে।' },
+      { id: 5, section: 'bangla', sectionLabel: 'বাংলা', q: 'যার অন্য উপায় নেই-', options: { A: 'অন্যনোপায়', B: 'অন্যোপায়', C: 'নিরুপায়', D: 'অনন্যোপায়' }, ans: 'D', exp: 'অন্য + উপায় = অন্যোপায়; ন + অন্যোপায় = অনন্যোপায়।' },
+      { id: 6, section: 'bangla', sectionLabel: 'বাংলা', q: "'প্রত্যাবর্তনের লজ্জা' কবিতায় ভাইবোনের আচরণে প্রকাশ পেয়েছে-", options: { A: 'ভ্রমণের সতর্কতা', B: 'অতিরিক্ত মাতৃভক্তি', C: 'পরস্পরের ভালোবাসা', D: 'গ্রামজীবনের স্বস্তি' }, ans: 'C' },
+      { id: 7, section: 'bangla', sectionLabel: 'বাংলা', q: "'পিসি এ বাড়ির মেয়ে, এ তার বাপের বাড়ি।' গঠন অনুসারে কোন ধরনের বাক্য?", options: { A: 'সরল', B: 'জটিল', C: 'যৌগিক', D: 'সংযোজক' }, ans: 'C', exp: 'দুটি স্বাধীন খণ্ডবাক্য কমা দ্বারা যুক্ত হয়ে যৌগিক বাক্য গঠন করেছে।' },
+      { id: 8, section: 'bangla', sectionLabel: 'বাংলা', q: "'পৃথিবীর গভীর গভীরতর অসুখ এখন; মানুষ তবুও ঋণী'-", options: { A: 'মানুষেরই কাছে', B: 'পৃথিবীরই কাছে', C: 'সুচেতনারই কাছে', D: 'শতাব্দীর মনীষীর কাছে' }, ans: 'B', exp: 'জীবনানন্দ দাশের ‘সুচেতনা’ কবিতার পঙ্‌ক্তি: মানুষ তবুও ঋণী পৃথিবীরই কাছে।' },
+      { id: 9, section: 'bangla', sectionLabel: 'বাংলা', q: "'প্রতিদান' কবিতায় 'আমি লয়ে করে তারি মুখখানি' এখানে 'করে' শব্দটি ব্যবহৃত হয়েছে-", options: { A: 'ক্রিয়া অর্থে', B: 'হাত অর্থে', C: 'যত্ন অর্থে', D: 'ভালোবাসা অর্থে' }, ans: 'B', exp: '‘কর’ শব্দের অর্থ হাত; ‘করে’ অর্থাৎ হাতে।' },
+      { id: 10, section: 'bangla', sectionLabel: 'বাংলা', q: 'বিভক্তির বৈশিষ্ট্য কী?', options: { A: 'সম্মানিত ব্যক্তির ক্ষেত্রে চন্দ্রবিন্দু হয়', B: 'শব্দের সাথে সংযুক্ত অবস্থায় থাকে', C: 'কারক ভেদে ভিন্ন রূপ দেখা যায়', D: 'বচন ভেদে রূপ পরিবর্তন হয়' }, ans: 'C', exp: 'কারকভেদে বিভক্তির রূপের ভিন্নতা পরিলক্ষিত হয়।' },
+      { id: 11, section: 'bangla', sectionLabel: 'বাংলা', q: 'কোন গুচ্ছের সব শব্দই প্রমিত বানানে লেখা?', options: { A: 'প্রচণ্ড, লণ্ঠন, স্টেশন', B: 'দুরাবস্থা, আশিস, ঈষৎ', C: 'দুঃস্থ, অভিষিক্ত, অংক', D: 'মূর্ছা, নিশ্বাস, কাচ' }, ans: 'A', exp: 'প্রচণ্ড, লণ্ঠন, স্টেশন—তিনটি বানানই প্রমিত।' },
+      { id: 12, section: 'bangla', sectionLabel: 'বাংলা', q: "'কপিলদাস আর খেই ধরতে পারে না।' এই বাক্যে 'খেই' শব্দের অর্থ কী?", options: { A: 'সূত্র', B: 'লাঠি', C: 'কথা', D: 'সুতা' }, ans: 'A', exp: '‘খেই ধরতে পারা’ অর্থ সূত্র বা প্রসঙ্গ খুঁজে পাওয়া।' },
+      { id: 13, section: 'bangla', sectionLabel: 'বাংলা', q: "'খাস তালুকের প্রজা' বলতে কেমন মানুষকে বোঝায়?", options: { A: 'অনুগত', B: 'উদ্ধত', C: 'নিঃস্বার্থ', D: 'নিঃস্ব' }, ans: 'A' },
+      { id: 14, section: 'bangla', sectionLabel: 'বাংলা', q: 'কোনটি কৃৎ-প্রত্যয়জাত শব্দ?', options: { A: 'শারীরিক', B: 'জ্ঞাত', C: 'জটিল', D: 'পৈতৃক' }, ans: 'B', exp: '√জ্ঞা + ত = জ্ঞাত; এটি কৃৎ-প্রত্যয়জাত শব্দ।' },
+      { id: 15, section: 'bangla', sectionLabel: 'বাংলা', q: "'ইহাই হোক তরুণের সাধনা।' এই বাক্যের পদগুলো যথাক্রমে-", options: { A: 'সর্বনাম, ক্রিয়া, বিশেষণ, বিশেষণ', B: 'বিশেষ্য, যোজক, বিশেষণ, ক্রিয়া', C: 'সর্বনাম, ক্রিয়া, বিশেষ্য, বিশেষ্য', D: 'যোজক, ক্রিয়া, বিশেষ্য, বিশেষণ' }, ans: 'C', exp: 'ইহাই (সর্বনাম), হোক (ক্রিয়া), তরুণের (বিশেষ্য), সাধনা (বিশেষ্য)।' },
+
+      // === GENERAL ENGLISH (15 Questions) ===
+      { id: 16, section: 'english', sectionLabel: 'General English', q: '______ nearly three decades in isolation, the scientist never neglected her research.', options: { A: 'Inspite spending', B: 'Despite of spending', C: 'Despite spending', D: 'In spite she spent' }, ans: 'C', exp: '"Despite" takes a noun/gerund directly without "of".' },
+      { id: 17, section: 'english', sectionLabel: 'General English', q: "Choose the closest antonym of 'inhibition'.", options: { A: 'Apprehension', B: 'Indecision', C: 'Embarrassment', D: 'Spontaneity' }, ans: 'D', exp: 'Inhibition means restraint; spontaneity means uninhibited action.' },
+      { id: 18, section: 'english', sectionLabel: 'General English', q: 'We celebrate our Victory Day ______ December 16.', options: { A: 'in', B: 'on', C: 'at', D: 'within' }, ans: 'B', exp: 'Use "on" before specific dates.' },
+      { id: 19, section: 'english', sectionLabel: 'General English', q: "The students gathered outside the auditorium before the programme began. Here, the word 'outside' is a/an", options: { A: 'noun', B: 'adjective', C: 'adverb', D: 'preposition' }, ans: 'D', exp: '"Outside" precedes the noun phrase "the auditorium", functioning as a preposition.' },
+      { id: 20, section: 'english', sectionLabel: 'General English', q: 'Choose the correct sentence.', options: { A: 'If I was you, I would accept the offer.', B: 'If I were you, I would accept the offer.', C: 'If I am you, I will accept the offer.', D: 'Have I been you, I would have accepted the offer.' }, ans: 'B', exp: 'Subjunctive mood in 2nd conditional uses "If I were you".' },
+      { id: 21, section: 'english', sectionLabel: 'General English', q: "Today's test was ______.", options: { A: 'much difficult than yesterday', B: "more difficult than yesterday's", C: 'much more difficult than yesterdays', D: "so difficult than yesterday's" }, ans: 'B', exp: 'Compare "Today\'s test" with "yesterday\'s [test]".' },
+      { id: 22, section: 'english', sectionLabel: 'General English', q: 'Choose the correct sentence.', options: { A: 'She has been living here since five years.', B: 'The committee failed take a decision.', C: 'He prevented me from entering the room.', D: 'The child died from fever.' }, ans: 'C', exp: '"Prevent someone from doing something" is the correct usage.' },
+      { id: 23, section: 'english', sectionLabel: 'General English', q: "Choose the figure of speech used in the sentence: 'The leaves are dancing in the breeze.'", options: { A: 'Metaphor', B: 'Simile', C: 'Personification', D: 'Hyperbole' }, ans: 'C', exp: 'Giving a human action ("dancing") to inanimate leaves is personification.' },
+      { id: 24, section: 'english', sectionLabel: 'General English', q: 'With the new kitchen appliance, cutting the vegetables ______ very easy.', options: { A: 'have become', B: 'has become', C: 'are', D: 'become' }, ans: 'B', exp: 'The gerund phrase "cutting the vegetables" is singular, requiring "has become".' },
+      { id: 25, section: 'english', sectionLabel: 'General English', q: "Identify the figure of speech used in the sentence: 'The students are regularly irregular in their classes.'", options: { A: 'Paradox', B: 'Hyperbole', C: 'Oxymoron', D: 'Synecdoche' }, ans: 'C', exp: 'Juxtaposing contradictory terms ("regularly irregular") is an oxymoron.' },
+      { id: 26, section: 'english', sectionLabel: 'General English', q: 'The teacher as well as the students ______ present in the field.', options: { A: 'were', B: 'have been', C: 'was', D: 'are' }, ans: 'C', exp: 'With "as well as", the verb agrees with the first subject ("The teacher" → singular "was").' },
+      { id: 27, section: 'english', sectionLabel: 'General English', q: "The idiom 'to spill the beans' means", options: { A: 'to drop food accidentally', B: 'to reveal a secret', C: 'to make a serious mistake', D: 'to create confusion' }, ans: 'B' },
+      { id: 28, section: 'english', sectionLabel: 'General English', q: 'Choose the incorrectly spelt word.', options: { A: 'Deceive', B: 'Repetition', C: 'Beaurocracy', D: 'Perseverance' }, ans: 'C', exp: 'The correct spelling is "Bureaucracy".' },
+      { id: 29, section: 'english', sectionLabel: 'General English', q: "Mandela's struggle eventually led to the ______ of his people.", options: { A: 'elimination', B: 'emancipation', C: 'deterioration', D: 'discrimination' }, ans: 'B', exp: 'Emancipation means liberation/freedom from oppression.' },
+      { id: 30, section: 'english', sectionLabel: 'General English', q: "Choose the synonym of 'incipient'.", options: { A: 'Dying', B: 'Receiving', C: 'Emerging', D: 'Resisting' }, ans: 'C', exp: 'Incipient means beginning to happen or develop (emerging).' },
+
+      // === GENERAL KNOWLEDGE (30 Questions) ===
+      { id: 31, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'স্নায়ুযুদ্ধের অবসানের পর সামরিক ব্যয় কমিয়ে সামাজিক ও উন্নয়ন খাতে বরাদ্দ দেওয়ার ধারণাকে কী বলা হয়?', options: { A: 'পিস ডিভিডেন্ড (Peace dividend)', B: 'ব্যালেন্স অব পেমেন্ট', C: 'ট্যারিফ ব্যারিয়ার', D: 'কোয়ান্টিটেটিভ ইজিং' }, ans: 'A' },
+      { id: 32, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: '২০২৫ সালে বাংলাদেশের কোন ঐতিহ্যবাহী শিল্প ইউনেস্কোর অপরিমেয় সাংস্কৃতিক ঐতিহ্যের তালিকায় অন্তর্ভুক্ত হয়?', options: { A: 'জামদানি', B: 'টাঙ্গাইল শাড়ি', C: 'শীতলপাটি', D: 'মসলিন' }, ans: 'B' },
+      { id: 33, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: '২০২৬ সালে এশিয়ান ফুটবল কনফেডারেশনের পুরস্কার অনুষ্ঠানে বাংলাদেশ ফুটবল ফেডারেশন কয়টি পুরস্কার অর্জন করে?', options: { A: 'একটি', B: 'দুইটি', C: 'তিনটি', D: 'চারটি' }, ans: 'B' },
+      { id: 34, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'অর্থনীতিতে মোট দেশজ উৎপাদন (GDP) মূলত কী পরিমাপ করে?', options: { A: 'নির্দিষ্ট সময়ে একটি দেশের অভ্যন্তরীণ ভূখণ্ডে উৎপাদিত চূড়ান্ত পণ্য ও সেবার মোট মূল্য', B: 'বিদেশে বসবাসরত নাগরিকদের অর্জিত মোট আয়', C: 'একটি দেশের শুধু রপ্তানি পণ্যের মোট মূল্য', D: 'জনসেবায় সরকারের মোট ব্যয়' }, ans: 'A' },
+      { id: 35, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'কোনটি SDG-এর অন্তর্ভুক্ত?', options: { A: 'সুষ্ঠু ও নিরপেক্ষ নির্বাচন', B: 'ধর্মীয় স্বাধীনতা', C: 'শ্রমিকের যথোপযুক্ত মজুরি', D: 'লিঙ্গ সমতা ও নারীর ক্ষমতায়ন' }, ans: 'D', exp: 'SDG-5 হলো লিঙ্গ সমতা ও নারীর ক্ষমতায়ন।' },
+      { id: 36, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: '২০২৬ সালের COP31 সম্মেলন কোন গুরুত্বপূর্ণ বিষয়ে আন্তর্জাতিক ঐকমত্য প্রতিষ্ঠা করতে ব্যর্থ হয়?', options: { A: 'জীবাশ্ম জ্বালানি থেকে উত্তরণ', B: 'আন্তর্জাতিক বাণিজ্য সম্প্রসারণ', C: 'পারমাণবিক অস্ত্র নিরস্ত্রীকরণ', D: 'আন্তর্জাতিক অভিবাসন নিয়ন্ত্রণ' }, ans: 'A' },
+      { id: 37, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: '২০২৬ সালের জানুয়ারিতে কোন দেশ বিশ্ব স্বাস্থ্য সংস্থা (WHO) থেকে আনুষ্ঠানিকভাবে বের হয়ে যায়?', options: { A: 'যুক্তরাষ্ট্র', B: 'যুক্তরাজ্য', C: 'জাপান', D: 'কানাডা' }, ans: 'A' },
+      { id: 38, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: '২০২৬ সালে অনুষ্ঠিত জাতীয় সংসদ নির্বাচনে কতজন নারী জনগণের প্রত্যক্ষ ভোটে সংসদ সদস্য হিসেবে নির্বাচিত হন?', options: { A: '৭ জন', B: '৮ জন', C: '৫০ জন', D: '৬০ জন' }, ans: 'A' },
+      { id: 39, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'জাতিসংঘ সাধারণ পরিষদের অক্টোবর ২০২৬-এর সিদ্ধান্ত অনুযায়ী বাংলাদেশের স্বল্পোন্নত দেশ (LDC) হিসেবে উত্তরণের নতুন তারিখ কোনটি?', options: { A: '২৪ নভেম্বর ২০২৬', B: '২৪ নভেম্বর ২০২৭', C: '২৪ নভেম্বর ২০২৯', D: '২৪ নভেম্বর ২০৩০' }, ans: 'C' },
+      { id: 40, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'একটি ব্যাংকের নামে আসা ই-মেইলে একটি লিংকে ক্লিক করে পাসওয়ার্ড ও OTP দিতে বলা হলো। এটি কোন ধরনের সাইবার আক্রমণ?', options: { A: 'ফিশিং (Phishing)', B: 'র‍্যানসমওয়্যার (Ransomware)', C: 'ডিডস আক্রমণ (DDoS attack)', D: 'স্পাইওয়্যার (Spyware)' }, ans: 'A' },
+      { id: 41, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'এশিয়া ও ইউরোপকে পৃথক করেছে কোন প্রণালি?', options: { A: 'হরমুজ প্রণালি', B: 'বাব এল-মান্দেব প্রণালি', C: 'ডোভার প্রণালি', D: 'বসফরাস প্রণালি' }, ans: 'D' },
+      { id: 42, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'মিয়ানমারকে জেনোসাইড সংঘটনে দায়ী সাব্যস্ত করার রায়ে আন্তর্জাতিক বিচার আদালতের (ICJ) কতজন বিচারক পক্ষে ও বিপক্ষে মত দিয়েছেন?', options: { A: '৮ জন পক্ষে, ৭ জন বিপক্ষে', B: '৯ জন পক্ষে, ৬ জন বিপক্ষে', C: '১০ জন পক্ষে, ৫ জন বিপক্ষে', D: '১১ জন পক্ষে, ৪ জন বিপক্ষে' }, ans: 'B' },
+      { id: 43, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'পলল পাখা (Alluvial fan) সাধারণত কোথায় গঠিত হয়?', options: { A: 'নদীর মোহনায়', B: 'পাহাড়ের পাদদেশে', C: 'সমুদ্র উপকূলে', D: 'হিমবাহের উপত্যকায়' }, ans: 'B' },
+      { id: 44, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'কম্পিউটারে দ্রুততম মেমোরি কোনটি?', options: { A: 'হার্ডডিস্ক', B: 'ক্যাশ মেমোরি', C: 'সিপিইউ রেজিস্টার', D: 'র‍্যাম' }, ans: 'C' },
+      { id: 45, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'এল নিনো এবং লা নিনা মূলত কোন প্রাকৃতিক অবস্থার পরিবর্তনের সাথে সম্পৃক্ত?', options: { A: 'উত্তর আটলান্টিক মহাসাগরের লবণাক্ততা', B: 'নিরক্ষীয় প্রশান্ত মহাসাগরের সমুদ্রপৃষ্ঠের তাপমাত্রা ও বায়ুমণ্ডলীয় প্রবাহ', C: 'ভারত মহাসাগরের জোয়ার-ভাটার পরিবর্তন', D: 'মেরু অঞ্চলের বরফ আবরণের মৌসুমি সম্প্রসারণ' }, ans: 'B' },
+      { id: 46, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'সামাজিক পুঁজি (Social capital) বলতে প্রধানত কী বোঝায়?', options: { A: 'ব্যক্তির মোট আর্থিক সম্পদ', B: 'সমাজের প্রাকৃতিক সম্পদ', C: 'সামাজিক নেটওয়ার্ক, পারস্পরিক বিশ্বাস ও সহযোগিতা', D: 'রাষ্ট্রের মোট উৎপাদন' }, ans: 'C' },
+      { id: 47, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'একটি দেশের কেন্দ্রীয় ব্যাংক মূল্যস্ফীতি নিয়ন্ত্রণের জন্য নীতিগত সুদের হার বৃদ্ধি করল। এর সম্ভাব্য প্রভাব কী?', options: { A: 'ঋণ গ্রহণ ব্যয়বহুল হওয়ায় সামগ্রিক চাহিদা কমতে পারে', B: 'ভোগ ও বিনিয়োগ স্বয়ংক্রিয়ভাবে বৃদ্ধি পাবে', C: 'অর্থের সরবরাহ অবশ্যই বৃদ্ধি পাবে', D: 'মুদ্রাস্ফীতি সঙ্গে সঙ্গে শূন্য হয়ে যাবে' }, ans: 'A' },
+      { id: 48, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'বাংলাদেশের উপকূলীয় অঞ্চলে ঘূর্ণিঝড়ের ক্ষয়ক্ষতি কমাতে ম্যানগ্রোভ বন কীভাবে ভূমিকা রাখে?', options: { A: 'সমুদ্রের লবণাক্ততা সম্পূর্ণ দূর করে', B: 'ঘূর্ণিঝড়ের গতিপথ পরিবর্তন করে', C: 'সমুদ্রপৃষ্ঠের উচ্চতা কমিয়ে দেয়', D: 'ঝড়ের জলোচ্ছ্বাস ও ঢেউয়ের শক্তি কমাতে সহায়তা করে' }, ans: 'D' },
+      { id: 49, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'কৃত্রিম বুদ্ধিমত্তা (AI) ও মেশিন লার্নিংয়ের (ML) মধ্যে সম্পর্ক কোনটি সঠিকভাবে প্রকাশ করে?', options: { A: 'দুটি সম্পূর্ণ সম্পর্কহীন প্রযুক্তি', B: 'কৃত্রিম বুদ্ধিমত্তা মেশিন লার্নিংয়ের একটি উপক্ষেত্র', C: 'মেশিন লার্নিং কৃত্রিম বুদ্ধিমত্তার একটি উপক্ষেত্র', D: 'মেশিন লার্নিং কেবল হার্ডওয়ার প্রযুক্তি' }, ans: 'C' },
+      { id: 50, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'বিশ্বে প্রথম কোন দেশ ১৬ বছরের কম বয়সীদের সামাজিক যোগাযোগমাধ্যম ব্যবহার নিষিদ্ধ করে?', options: { A: 'যুক্তরাজ্য', B: 'চীন', C: 'কানাডা', D: 'অস্ট্রেলিয়া' }, ans: 'D' },
+      { id: 51, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'বাংলাদেশের কোন দুটি প্রশাসনিক বিভাগের প্রতিটি জেলা সীমান্তবর্তী?', options: { A: 'খুলনা ও চট্টগ্রাম', B: 'সিলেট ও ময়মনসিংহ', C: 'রংপুর ও রাজশাহী', D: 'ময়মনসিংহ ও রংপুর' }, ans: 'B' },
+      { id: 52, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'বাংলাদেশে ২০৩০ সালের মধ্যে বিদ্যুতের কত শতাংশ নবায়নযোগ্য উৎস থেকে পূরণের লক্ষ্যমাত্রা নির্ধারণ করা হয়েছে?', options: { A: '১০%', B: '২০%', C: '৩০%', D: '৪০%' }, ans: 'C' },
+      { id: 53, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: '২০২৬ সালের ১ অক্টোবর কোন দেশে বাংলাদেশের দূতাবাস আনুষ্ঠানিকভাবে কার্যক্রম শুরু করে?', options: { A: 'আয়ারল্যান্ড', B: 'নাইজেরিয়া', C: 'পর্তুগাল', D: 'আর্জেন্টিনা' }, ans: 'D' },
+      { id: 54, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'ব্লাড টেলিগ্রামের প্রেরক আর্চার ব্লাড মুক্তিযুদ্ধের সময় ১৯৭১ সালে ঢাকায় কোন পদে ছিলেন?', options: { A: 'মার্কিন রাষ্ট্রদূত', B: 'সিআইএ স্টেশন প্রধান', C: 'সামরিক অ্যাটাশে', D: 'মার্কিন কনসাল জেনারেল' }, ans: 'D' },
+      { id: 55, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'বাফার স্টেট (Buffer State) কী?', options: { A: 'কৌশলগত গুরুত্বপূর্ণ রাষ্ট্র', B: 'ভূমিবেষ্টিত রাষ্ট্র', C: 'দুটি বিবদমান বৃহৎ শক্তির মধ্যবর্তী দুর্বল রাষ্ট্র', D: 'দুটি দুর্বল রাষ্ট্রের মধ্যবর্তী শক্তিশালী রাষ্ট্র' }, ans: 'C' },
+      { id: 56, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'কোন পদটির প্রতিষ্ঠা সংসদ কর্তৃক আইন প্রণয়নের উপর নির্ভরশীল?', options: { A: 'রাষ্ট্রপতি', B: 'স্পিকার', C: 'প্রধান বিচারপতি', D: 'ন্যায়পাল' }, ans: 'D', exp: 'সংবিধানের ৭৭ অনুচ্ছেদ অনুযায়ী সংসদ আইনের মাধ্যমে ন্যায়পাল পদ প্রতিষ্ঠা করতে পারে।' },
+      { id: 57, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'ঢাকা বিশ্ববিদ্যালয় কোন ধরনের বিশ্ববিদ্যালয়?', options: { A: 'পাঠদানভিত্তিক বিশ্ববিদ্যালয়', B: 'গবেষণাভিত্তিক বিশ্ববিদ্যালয়', C: 'পাঠদান ও গবেষণাভিত্তিক বিশ্ববিদ্যালয়', D: 'বিশেষায়িত বিশ্ববিদ্যালয়' }, ans: 'C' },
+      { id: 58, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'জাতিসংঘের কোন প্রতিষ্ঠান জুলাই সহিংসতার উপর প্রতিবেদন প্রকাশ করে?', options: { A: 'হিউম্যান রাইটস কমিটি', B: 'ওএইচসিএইচআর (OHCHR)', C: 'অর্থনৈতিক ও সামাজিক পরিষদ (ECOSOC)', D: 'নিরাপত্তা পরিষদ' }, ans: 'B' },
+      { id: 59, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'পূর্ব বাংলায় জমিদারি প্রথা বিলোপ হয় কত সালে?', options: { A: '১৯৪৭', B: '১৯৪৮', C: '১৯৪৯', D: '১৯৫০' }, ans: 'D', exp: '১৯৫০ সালের রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইনের মাধ্যমে জমিদারি প্রথা বিলুপ্ত হয়।' },
+      { id: 60, section: 'gk', sectionLabel: 'সাধারণ জ্ঞান', q: 'বাংলাদেশের সংবিধান অনুযায়ী কোনটি মৌলিক অধিকার নয়?', options: { A: 'সমাবেশের স্বাধীনতা', B: 'শিক্ষার অধিকার', C: 'চলাফেরার স্বাধীনতা', D: 'জীবনের অধিকার' }, ans: 'B', exp: 'শিক্ষার অধিকার রাষ্ট্র পরিচালনার মূলনীতির (অনুচ্ছেদ ১৭) অন্তর্ভুক্ত, মৌলিক অধিকারের অংশ নয়।' },
+    ];
+
+    // ==================== APP STATE ====================
+    let examMode = 'exam'; // 'exam' | 'practice'
+    let currentSection = 'all';
+    let viewMode = 'single';
+    let currentIndex = 0;
+    let userAnswers = {};
+    let skippedQuestions = new Set();
+    let flaggedQuestions = new Set();
+    let timerInterval = null;
+    let totalAllowedSeconds = 45 * 60;
+    let remainingSeconds = 45 * 60;
+    let elapsedSeconds = 0;
+    let isTimerPaused = false;
+    let isUntimed = false;
+    let reviewFilter = 'all';
+
+    // Examinee & Leaderboard state
+    let currentExaminee = { name: '', roll: '' };
+    let currentAttemptId = null;
+    let localLeaderboard = []; // In-memory fallback entries
+    let cloudLeaderboard = []; // Live Firestore entries
+
+    window.__setCloudLeaderboard = function(entries) {
+      cloudLeaderboard = Array.isArray(entries) ? entries : [];
+      if (!document.getElementById('leaderboard-modal').classList.contains('hidden')) {
+        renderLeaderboard();
+      }
+    };
+
+    // ==================== START SCREEN LOGIC ====================
+    function selectStartMode(mode) {
+      examMode = mode;
+      const examBtn = document.getElementById('select-exam-mode');
+      const practiceBtn = document.getElementById('select-practice-mode');
+
+      if (mode === 'exam') {
+        examBtn.className = 'mode-card text-left p-4 rounded-xl border-2 border-crimson-600 bg-crimson-900/15 transition';
+        examBtn.querySelector('span.rounded-full').className = 'w-4 h-4 rounded-full border-4 border-crimson-500 bg-white';
+        practiceBtn.className = 'mode-card text-left p-4 rounded-xl border-2 border-borderDark bg-card hover:border-zinc-700 transition';
+        practiceBtn.querySelector('span.rounded-full').className = 'w-4 h-4 rounded-full border-2 border-zinc-600';
+      } else {
+        practiceBtn.className = 'mode-card text-left p-4 rounded-xl border-2 border-crimson-600 bg-crimson-900/15 transition';
+        practiceBtn.querySelector('span.rounded-full').className = 'w-4 h-4 rounded-full border-4 border-crimson-500 bg-white';
+        examBtn.className = 'mode-card text-left p-4 rounded-xl border-2 border-borderDark bg-card hover:border-zinc-700 transition';
+        examBtn.querySelector('span.rounded-full').className = 'w-4 h-4 rounded-full border-2 border-zinc-600';
+      }
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById('examinee-name');
+      const rollInput = document.getElementById('examinee-roll');
+      const regError = document.getElementById('reg-error');
+      const nameVal = nameInput.value.trim();
+
+      if (!nameVal) {
+        regError.classList.remove('hidden');
+        nameInput.focus();
+        nameInput.classList.add('border-crimson-500');
+        return;
+      }
+      regError.classList.add('hidden');
+      nameInput.classList.remove('border-crimson-500');
+
+      currentExaminee = {
+        name: nameVal,
+        roll: rollInput.value.trim()
+      };
+
+      const minutes = parseInt(document.getElementById('timer-select').value, 10);
+      isUntimed = minutes === 0;
+      totalAllowedSeconds = minutes * 60;
+      remainingSeconds = minutes * 60;
+      elapsedSeconds = 0;
+      isTimerPaused = false;
+
+      // Reset state
+      userAnswers = {};
+      skippedQuestions.clear();
+      flaggedQuestions.clear();
+      currentSection = 'all';
+      currentIndex = 0;
+      viewMode = 'single';
+      currentAttemptId = 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+      // UI transitions
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('exam-header').classList.remove('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+
+      document.getElementById('mode-badge').textContent = examMode === 'exam' ? 'Exam Mode' : 'Practice Mode';
+      const headerBadge = document.getElementById('header-examinee-badge');
+      headerBadge.textContent = currentExaminee.roll
+        ? `${currentExaminee.name} (${currentExaminee.roll})`
+        : currentExaminee.name;
+      headerBadge.classList.remove('hidden');
+      document.getElementById('timer-box').classList.toggle('hidden', isUntimed);
+
+      startTimer();
+      if (!isUntimed) {
+        updateTimerDisplay();
+      }
+
+      updateProgress();
+      renderNavigator();
+      renderCurrentView();
+    }
+
+    // ==================== TIMER LOGIC ====================
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerPaused) return;
+        elapsedSeconds++;
+        if (!isUntimed) {
+          remainingSeconds--;
+          updateTimerDisplay();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            submitExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(Math.max(0, secs) / 60);
+      const s = Math.max(0, secs) % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+      updateProgress();
+      renderNavigator();
+      renderCurrentView();
+    }
+
+    // ==================== TIMER LOGIC ====================
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerPaused) return;
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const display = document.getElementById('timer-display');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (remainingSeconds <= 300) {
+        display.classList.add('text-crimson-400');
+      } else {
+        display.classList.remove('text-crimson-400');
+      }
+    }
+
+    document.getElementById('toggle-timer-btn').addEventListener('click', () => {
+      isTimerPaused = !isTimerPaused;
+      document.getElementById('timer-icon-pause').classList.toggle('hidden', isTimerPaused);
+      document.getElementById('timer-icon-play').classList.toggle('hidden', !isTimerPaused);
+    });
+
+    // ==================== FILTER & NAVIGATION ====================
+    function getFilteredQuestions() {
+      if (currentSection === 'all') return QUESTIONS;
+      return QUESTIONS.filter(q => q.section === currentSection);
+    }
+
+    function filterSection(section) {
+      currentSection = section;
+      currentIndex = 0;
+
+      document.querySelectorAll('.section-tab').forEach(btn => {
+        if (btn.dataset.section === section) {
+          btn.className = 'section-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-crimson-600 text-white transition';
+        } else {
+          btn.className = 'section-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-card border border-borderDark text-zinc-300 hover:border-zinc-600 transition';
+        }
+      });
+
+      renderNavigator();
+      renderCurrentView();
+    }
+
+    function toggleViewMode() {
+      viewMode = viewMode === 'single' ? 'all' : 'single';
+      document.getElementById('view-toggle-label').textContent = viewMode === 'single' ? 'View All' : 'Single View';
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const singleContainer = document.getElementById('single-question-container');
+      const allContainer = document.getElementById('all-questions-container');
+
+      if (viewMode === 'single') {
+        singleContainer.classList.remove('hidden');
+        allContainer.classList.add('hidden');
+        renderSingleQuestion();
+      } else {
+        singleContainer.classList.add('hidden');
+        allContainer.classList.remove('hidden');
+        renderAllQuestions();
+      }
+    }
+
+    function renderSingleQuestion() {
+      const list = getFilteredQuestions();
+      const q = list[currentIndex];
+      if (!q) return;
+
+      document.getElementById('q-number-badge').textContent = `Q ${q.id} / 60`;
+      document.getElementById('q-section-badge').textContent = q.sectionLabel;
+      document.getElementById('q-text').textContent = q.q;
+
+      const optionsDiv = document.getElementById('q-options');
+      optionsDiv.innerHTML = '';
+
+      const userChoice = userAnswers[q.id];
+      const showFeedback = examMode === 'practice' && Boolean(userChoice);
+
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const btn = document.createElement('button');
+        const isSelected = userChoice === key;
+        const isCorrect = q.ans === key;
+
+        let classes = 'option-btn w-full text-left flex items-start gap-3.5 p-4 rounded-xl border text-sm sm:text-base font-bn ';
+
+        if (showFeedback) {
+          if (isCorrect) {
+            classes += 'border-emerald-500 bg-emerald-950/40 text-emerald-200';
+          } else if (isSelected && !isCorrect) {
+            classes += 'border-crimson-500 bg-crimson-950/50 text-crimson-200';
+          } else {
+            classes += 'border-borderDark bg-card text-zinc-400 opacity-70';
+          }
+        } else {
+          if (isSelected) {
+            classes += 'border-crimson-500 bg-crimson-900/25 text-white shadow-sm shadow-crimson-900/30';
+          } else {
+            classes += 'border-borderDark bg-card text-zinc-200';
+          }
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border ${
+            showFeedback && isCorrect ? 'bg-emerald-600 border-emerald-500 text-white' :
+            showFeedback && isSelected && !isCorrect ? 'bg-crimson-600 border-crimson-500 text-white' :
+            isSelected ? 'bg-crimson-600 border-crimson-500 text-white' :
+            'bg-surface border-borderDark text-zinc-400'
+          }">${key}</span>
+          <span class="pt-0.5 leading-snug">${q.options[key]}</span>
+        `;
+
+        btn.onclick = () => selectAnswer(q.id, key);
+        optionsDiv.appendChild(btn);
+      });
+
+      // Practice Mode Feedback Banner
+      const fb = document.getElementById('practice-feedback');
+      if (showFeedback) {
+        fb.classList.remove('hidden');
+        const expText = q.exp ? `<div class="mt-1 text-xs opacity-90 font-normal">${q.exp}</div>` : '';
+        if (userChoice === q.ans) {
+          fb.className = 'mb-6 p-3.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 text-emerald-300 text-sm font-medium';
+          fb.innerHTML = `✓ Correct! (+1.00 mark)${expText}`;
+        } else {
+          fb.className = 'mb-6 p-3.5 rounded-xl border border-crimson-700/60 bg-crimson-950/40 text-crimson-300 text-sm font-medium';
+          fb.innerHTML = `✕ Incorrect (-0.25 mark). Correct answer: ${q.ans}. ${q.options[q.ans]}${expText}`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Flag button state
+      const isFlagged = flaggedQuestions.has(q.id);
+      const flagBtn = document.getElementById('flag-btn');
+      const flagLabel = document.getElementById('flag-btn-label');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-900/40 border border-amber-500/70 text-amber-300 text-xs font-medium transition';
+        flagLabel.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-card border border-borderDark text-zinc-400 hover:text-amber-400 hover:border-amber-600/60 text-xs font-medium transition';
+        flagLabel.textContent = 'Flag';
+      }
+
+      // Prev / Next state
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      document.getElementById('next-btn').textContent = currentIndex === list.length - 1 ? 'Finish Section' : 'Next →';
+    }
+
+    function toggleFlagCurrent() {
+      const q = getFilteredQuestions()[currentIndex];
+      if (!q) return;
+      if (flaggedQuestions.has(q.id)) {
+        flaggedQuestions.delete(q.id);
+      } else {
+        flaggedQuestions.add(q.id);
+      }
+      renderNavigator();
+      renderSingleQuestion();
+    }
+
+    function skipQuestion() {
+      const q = getFilteredQuestions()[currentIndex];
+      if (!q) return;
+      if (!userAnswers[q.id]) {
+        skippedQuestions.add(q.id);
+      }
+      renderNavigator();
+      nextQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderNavigator();
+        renderSingleQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const list = getFilteredQuestions();
+      if (currentIndex < list.length - 1) {
+        currentIndex++;
+        renderNavigator();
+        renderSingleQuestion();
+      }
+    }
+
+    function jumpToQuestion(questionId) {
+      const list = getFilteredQuestions();
+      let idx = list.findIndex(q => q.id === questionId);
+      if (idx === -1) {
+        filterSection('all');
+        idx = QUESTIONS.findIndex(q => q.id === questionId);
+      }
+      currentIndex = idx;
+
+      if (viewMode === 'single') {
+        renderNavigator();
+        renderSingleQuestion();
+      } else {
+        const el = document.getElementById(`all-q-${questionId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = '';
+      const activeQ = getFilteredQuestions()[currentIndex];
+
+      QUESTIONS.forEach(q => {
+        const btn = document.createElement('button');
+        const isAnswered = Boolean(userAnswers[q.id]);
+        const isFlagged = flaggedQuestions.has(q.id);
+        const isSkipped = skippedQuestions.has(q.id) && !isAnswered;
+        const isCurrent = viewMode === 'single' && activeQ && activeQ.id === q.id;
+
+        let classes = 'h-9 rounded-lg text-xs font-semibold transition flex items-center justify-center relative ';
+        if (isCurrent) {
+          classes += 'ring-2 ring-white ring-offset-2 ring-offset-surface ';
+        }
+        if (isFlagged) {
+          classes += 'bg-amber-600/90 text-white hover:bg-amber-500';
+        } else if (isAnswered) {
+          classes += 'bg-crimson-600 text-white hover:bg-crimson-500';
+        } else if (isSkipped) {
+          classes += 'bg-amber-700/70 text-white hover:bg-amber-600';
+        } else {
+          classes += 'bg-card border border-borderDark text-zinc-400 hover:border-zinc-500 hover:text-white';
+        }
+
+        btn.className = classes;
+        btn.textContent = q.id;
+        btn.onclick = () => jumpToQuestion(q.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      const answered = Object.keys(userAnswers).length;
+      const pct = (answered / 60) * 100;
+      document.getElementById('answered-count').textContent = `${answered} / 60`;
+      document.getElementById('nav-answered-pill').textContent = `${answered} / 60`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // ==================== SUBMIT & RESULTS ====================
+    function confirmSubmitModal() {
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = 60 - answered;
+      document.getElementById('modal-summary-text').textContent =
+        `You have answered ${answered} out of 60 questions (${unanswered} unanswered). Are you ready to submit and view your score?`;
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function submitExam() {
+      closeSubmitModal();
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      const sections = {
+        bangla: { label: 'বাংলা', total: 15, correct: 0, wrong: 0, skipped: 0 },
+        english: { label: 'General English', total: 15, correct: 0, wrong: 0, skipped: 0 },
+        gk: { label: 'সাধারণ জ্ঞান', total: 30, correct: 0, wrong: 0, skipped: 0 }
+      };
+
+      QUESTIONS.forEach(q => {
+        const choice = userAnswers[q.id];
+        if (!choice) {
+          skipped++;
+          sections[q.section].skipped++;
+        } else if (choice === q.ans) {
+          correct++;
+          sections[q.section].correct++;
+        } else {
+          wrong++;
+          sections[q.section].wrong++;
+        }
+      });
+
+      const negativeDeducted = wrong * 0.25;
+      const totalScore = correct - negativeDeducted;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('res-total-score').textContent = totalScore.toFixed(2);
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-skipped').textContent = skipped;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-negative').textContent = `-${negativeDeducted.toFixed(2)}`;
+
+      // Populate examinee badge on results
+      document.getElementById('res-examinee-name').textContent = currentExaminee.name || 'Examinee';
+      const rollEl = document.getElementById('res-examinee-roll');
+      if (currentExaminee.roll) {
+        rollEl.textContent = currentExaminee.roll;
+        rollEl.classList.remove('hidden');
+      } else {
+        rollEl.classList.add('hidden');
+      }
+      document.getElementById('res-time-taken').textContent = `Time: ${formatTime(elapsedSeconds)}`;
+
+      // Save Exam Mode attempts to Leaderboard
+      if (examMode === 'exam') {
+        const entry = {
+          attemptId: currentAttemptId,
+          name: currentExaminee.name || 'Anonymous',
+          roll: currentExaminee.roll || '',
+          score: Number(totalScore.toFixed(2)),
+          correct,
+          wrong,
+          skipped,
+          accuracy: Number(accuracy),
+          timeTaken: elapsedSeconds,
+          timestamp: Date.now()
+        };
+        saveToLeaderboard(entry);
+      }
+
+      // Render section breakdown
+      const sb = document.getElementById('section-breakdown');
+      sb.innerHTML = '';
+      Object.values(sections).forEach(sec => {
+        const secScore = (sec.correct - sec.wrong * 0.25).toFixed(2);
+        const div = document.createElement('div');
+        div.className = 'bg-card border border-borderDark rounded-xl p-4';
+        div.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold text-white text-sm">${sec.label}</span>
+            <span class="text-sm font-bold text-crimson-400">${secScore} / ${sec.total}</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-zinc-400">
+            <span class="text-emerald-400">✓ ${sec.correct}</span>
+            <span class="text-crimson-400">✕ ${sec.wrong}</span>
+            <span>− ${sec.skipped}</span>
+          </div>
+        `;
+        sb.appendChild(div);
+      });
+
+      // Switch screens
+      document.getElementById('exam-header').classList.add('hidden');
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+
+      reviewFilter = 'all';
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterReview(type) {
+      reviewFilter = type;
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const isMatch = btn.textContent.toLowerCase() === type;
+        btn.className = isMatch
+          ? 'review-filter-btn px-3 py-1.5 rounded-lg bg-crimson-600 text-white font-medium'
+          : 'review-filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-zinc-300';
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach(q => {
+        const choice = userAnswers[q.id];
+        const status = !choice ? 'skipped' : (choice === q.ans ? 'correct' : 'wrong');
+
+        if (reviewFilter !== 'all' && reviewFilter !== status) return;
+
+        const borderClass = status === 'correct'
+          ? 'border-emerald-800/70'
+          : status === 'wrong'
+          ? 'border-crimson-800/80'
+          : 'border-borderDark';
+
+        const badgeHtml = status === 'correct'
+          ? '<span class="px-2.5 py-0.5 rounded bg-emerald-950/60 border border-emerald-700/50 text-emerald-400 text-xs font-semibold">Correct (+1.00)</span>'
+          : status === 'wrong'
+          ? '<span class="px-2.5 py-0.5 rounded bg-crimson-950/60 border border-crimson-700/50 text-crimson-400 text-xs font-semibold">Wrong (-0.25)</span>'
+          : '<span class="px-2.5 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-semibold">Skipped (0.00)</span>';
+
+        const card = document.createElement('div');
+        card.className = `bg-surface border ${borderClass} rounded-2xl p-5`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-zinc-300">Q ${q.id}</span>
+              <span class="text-xs text-zinc-500">• ${q.sectionLabel}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+          <p class="text-base text-white font-medium mb-4 font-bn">${q.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-sm font-bn">
+            ${['A', 'B', 'C', 'D'].map(key => {
+              const isCorrect = key === q.ans;
+              const isUserWrong = key === choice && choice !== q.ans;
+              let optStyle = 'bg-card border-borderDark text-zinc-400';
+              if (isCorrect) optStyle = 'bg-emerald-950/40 border-emerald-600/60 text-emerald-200 font-medium';
+              else if (isUserWrong) optStyle = 'bg-crimson-950/40 border-crimson-600/60 text-crimson-200';
+              return `
+                <div class="flex items-start gap-2.5 p-3 rounded-xl border ${optStyle}">
+                  <span class="font-bold shrink-0">${key}.</span>
+                  <span>${q.options[key]}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${q.exp ? `<div class="mt-3 pt-3 border-t border-borderDark/60 text-xs text-zinc-400 font-bn"><span class="text-crimson-400 font-semibold">Explanation:</span> ${q.exp}</div>` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== LEADERBOARD LOGIC ====================
+    async function saveToLeaderboard(entry) {
+      localLeaderboard.push(entry);
+      if (window.__firebaseReady && window.__db && window.__addDoc && window.__collection) {
+        try {
+          const colRef = window.__collection(window.__db, 'artifacts', window.__appId, 'public', 'data', 'leaderboard');
+          await window.__addDoc(colRef, entry);
+        } catch (err) {
+          console.error('Failed to save to cloud leaderboard:', err);
+        }
+      }
+    }
+
+    function openLeaderboardModal() {
+      document.getElementById('leaderboard-modal').classList.remove('hidden');
+      renderLeaderboard();
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById('leaderboard-modal').classList.add('hidden');
+    }
+
+    function clearLocalLeaderboard() {
+      localLeaderboard = [];
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const source = window.__firebaseReady && cloudLeaderboard.length > 0
+        ? cloudLeaderboard
+        : localLeaderboard;
+
+      const sorted = [...source].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return (a.timeTaken || 0) - (b.timeTaken || 0);
+      });
+
+      const emptyEl = document.getElementById('lb-empty');
+      const tableEl = document.getElementById('lb-table');
+      const tbody = document.getElementById('lb-tbody');
+      tbody.innerHTML = '';
+
+      if (sorted.length === 0) {
+        emptyEl.classList.remove('hidden');
+        tableEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      tableEl.classList.remove('hidden');
+
+      sorted.forEach((entry, idx) => {
+        const isCurrent = currentAttemptId && entry.attemptId === currentAttemptId;
+        const tr = document.createElement('tr');
+        tr.className = isCurrent
+          ? 'bg-crimson-900/25 border-l-2 border-l-crimson-500 text-white'
+          : 'text-zinc-300 hover:bg-card/60';
+
+        const rankDisplay = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1);
+        const safeName = String(entry.name || 'Anonymous').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeRoll = String(entry.roll || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        tr.innerHTML = `
+          <td class="py-3 px-2 font-bold text-center w-10">${rankDisplay}</td>
+          <td class="py-3 px-2">
+            <div class="font-semibold text-white">${safeName} ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-crimson-600 text-white">You</span>' : ''}</div>
+            ${safeRoll ? `<div class="text-[11px] text-zinc-500">${safeRoll}</div>` : ''}
+          </td>
+          <td class="py-3 px-2 text-right font-bold text-crimson-400">${Number(entry.score).toFixed(2)}</td>
+          <td class="py-3 px-2 text-center hidden sm:table-cell text-xs">
+            <span class="text-emerald-400">${entry.correct}</span> /
+            <span class="text-crimson-400">${entry.wrong}</span> /
+            <span class="text-zinc-500">${entry.skipped}</span>
+          </td>
+          <td class="py-3 px-2 text-right hidden md:table-cell text-xs text-zinc-400">${Number(entry.accuracy || 0).toFixed(1)}%</td>
+          <td class="py-3 px-2 text-right font-mono text-xs text-zinc-300">${formatTime(entry.timeTaken || 0)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function scrollToReview() {
+      document.getElementById('review-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function retakeExam() {
+      clearInterval(timerInterval);
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
